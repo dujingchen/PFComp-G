@@ -27,4 +27,4 @@ python research/kais_submission_20261024/experiments/analyze_replication.py
 The experiment runner requires CUDA and the upstream dependencies above. It writes outputs locally; do not commit generated artifacts. Frozen protocol configuration is supplied, but the repository is not a bundled data or binary environment package.
 
 ## Status
-Research code release. No paper acceptance or universal performance guarantee is implied. A project software license has not yet been selected; upstream components retain their own licenses.
+Research code release. No paper acceptance or universal performance guarantee is implied. Project code is released under the MIT License (see LICENSE). Separately obtained upstream components retain their own licenses.
