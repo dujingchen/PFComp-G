@@ -1,0 +1,79 @@
+{
+  "method": "FGU-reimplementation",
+  "status": "development plan fixed before standard-budget development results",
+  "source": "https://arxiv.org/html/2505.09702v1",
+  "official_author_code_available": false,
+  "data_contract": "Matches old 10-seed supplementary FairGU/PFComp-G comparison, not the separate 20-seed primary protocol.",
+  "datasets": [
+    "pokec_z",
+    "pokec_n",
+    "income"
+  ],
+  "confirmation_seeds": [
+    12001,
+    12002,
+    12003,
+    12004,
+    12005,
+    12006,
+    12007,
+    12008,
+    12009,
+    12010
+  ],
+  "development_seeds": [
+    9101,
+    9102,
+    9103
+  ],
+  "ratio": 0.01,
+  "request": "random TRAIN-node deletion; all incident edges removed; compact retained rows",
+  "train_access": "Only TRAIN labels and protected-group values; held-out labels/groups replaced with -1.",
+  "evaluation": [
+    "BAcc",
+    "Accuracy",
+    "AUROC",
+    "MacroF1",
+    "SP",
+    "EOpp",
+    "EOdds",
+    "group rates",
+    "worst-group BAcc",
+    "separate stage timings"
+  ],
+  "original_epochs": 500,
+  "original_aggregation_epochs": 100,
+  "unlearn_epochs": 500,
+  "shards": 20,
+  "hidden": 64,
+  "dropout": 0.5,
+  "learning_rate": 0.001,
+  "weight_decay": 0.001,
+  "alpha_candidates": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "alignment_period_candidates": [
+    1,
+    10
+  ],
+  "beta_local": 1.0,
+  "primary_training_aggregation": "parameter",
+  "primary_inference": "parameter",
+  "secondary_inference": "posterior from the same final state; always report separately, no TEST selection",
+  "primary_selection": "Per dataset, across all 3 development seeds: retain nonconstant candidates with mean VAL BAcc within 1pp of the best mean VAL BAcc; select lowest mean VAL (SP+EOpp)/2, tie-break higher BAcc, smaller alpha, then period.",
+  "fallback_selection": "If no candidate nonconstant on all 3 development seeds, do not promote a constant classifier; report failure and diagnose before confirmation.",
+  "confirmation": "Freeze selected configuration and implementation SHA before TEST. Run all ten prelisted seeds, retain failures and all outcomes. No changes based on TEST ranking.",
+  "inclusion": "Eligibility depends on protocol and implementation validity, not whether it makes PFComp-G look favorable. Independent implementation stays explicitly labeled.",
+  "source_hashes": {
+    "D:\\newshiyan\\research\\fair_graph_baselines_20261027\\benchmark_common.py": "49ee9a9f08301e6947e73533a6a1664c7a8721902990af71e8fa7722789a1053",
+    "D:\\newshiyan\\research\\fair_graph_baselines_20261027\\run_fgu_benchmark.py": "d3c58f685f273442832396246fb3bd394b0b3c94814e99a8259c13d7d412ca64",
+    "D:\\newshiyan\\research\\fair_graph_baselines_20261027\\fgu\\fgu_reimplementation.py": "7594fbb09b3ec66cbf3b56821ee5ec8aeb974cace9009966a265a5f51b0875df"
+  },
+  "data_hashes": {
+    "pokec_z": "12e532b1634e1ddd161a69706efc4eb84fbee5b3343f1c1a7b2d2e7b1e5d00b4",
+    "pokec_n": "f3d2d7e4bee2cf7cdbef3bff3b3a628cbd5ab6b0e0c41a274a3b18fbb03be916",
+    "income": "c365652a518ee71697daf3646aa048f868d062fa93641d0d26e19833d1c99394"
+  }
+}

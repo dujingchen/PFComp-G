@@ -1,0 +1,58 @@
+{
+  "reason": "Only Income development VAL exposed weak K20 utility (seed9101 original parameter-aggregate BAcc about .551); extend baseline tuning before Income confirmation TEST.",
+  "dataset": "income",
+  "development_seeds": [
+    9101,
+    9102,
+    9103
+  ],
+  "added_candidates": [
+    {
+      "shards": 20,
+      "alpha": 0.001,
+      "period": 10
+    },
+    {
+      "shards": 20,
+      "alpha": 0.01,
+      "period": 10
+    },
+    {
+      "shards": 5,
+      "alpha": 0.001,
+      "period": 10
+    },
+    {
+      "shards": 5,
+      "alpha": 0.01,
+      "period": 10
+    },
+    {
+      "shards": 5,
+      "alpha": 0.1,
+      "period": 10
+    },
+    {
+      "shards": 5,
+      "alpha": 0.5,
+      "period": 10
+    },
+    {
+      "shards": 5,
+      "alpha": 1.0,
+      "period": 10
+    }
+  ],
+  "retain_original_candidates": true,
+  "total_income_candidate_cells": 39,
+  "selection": "Same rule: among candidates nonconstant on all three VAL seeds and within1pp of the best mean VAL BAcc, minimize mean VAL (SP+EOpp)/2; tie-break higher BAcc, smaller alpha, smaller period, then more shards.",
+  "unchanged": "No Pokec-z/Pokec-n frozen configuration or completed confirmation is changed; no Income TEST-based choice.",
+  "main_training_and_inference": "parameter; posterior is always retained as sensitivity",
+  "original_protocol_sha256": "2386f14f9e73b80f4e0257cd186f19ff6ee0326ef78ca5dd27411eb7864ebe2f",
+  "source_hashes": {
+    "D:\\newshiyan\\research\\fair_graph_baselines_20261027\\run_fgu_benchmark.py": "d3c58f685f273442832396246fb3bd394b0b3c94814e99a8259c13d7d412ca64",
+    "D:\\newshiyan\\research\\fair_graph_baselines_20261027\\benchmark_common.py": "49ee9a9f08301e6947e73533a6a1664c7a8721902990af71e8fa7722789a1053",
+    "D:\\newshiyan\\research\\fair_graph_baselines_20261027\\fgu\\fgu_reimplementation.py": "7594fbb09b3ec66cbf3b56821ee5ec8aeb974cace9009966a265a5f51b0875df",
+    "D:\\newshiyan\\research\\fair_graph_baselines_20261027\\run_fgu_income_extension.py": "2f859ed6a7050b61927479c451a3e02174354d40eb4300d6cb47c5578c44b280"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "created_local": "2026-10-24T19:43:02.820019",
+  "purpose": "Prospectively frozen fresh-randomization replication; no new graph or independent node population",
+  "datasets": [
+    "pokec_z",
+    "pokec_n",
+    "income"
+  ],
+  "backbone": "GCN",
+  "backends": [
+    "FIM",
+    "GNNDelete"
+  ],
+  "seeds": [
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009,
+    23010,
+    23011,
+    23012,
+    23013,
+    23014,
+    23015,
+    23016,
+    23017,
+    23018,
+    23019,
+    23020
+  ],
+  "request": "random",
+  "ratio": 0.01,
+  "train_epochs": 1000,
+  "unlearn_epochs": 200,
+  "recipes": {
+    "pokec_z": {
+      "FIM": {
+        "backend": "FIM",
+        "lr": 0.001,
+        "weight": 5.0,
+        "epoch": 200,
+        "val_fairgap": 0.02715331697412715,
+        "bacc_delta": 0.003241306539918054,
+        "eligible": true
+      },
+      "GNNDelete": {
+        "backend": "GNNDelete",
+        "lr": 0.001,
+        "weight": 0.5,
+        "epoch": 200,
+        "val_fairgap": 0.027127240457997772,
+        "bacc_delta": -0.001087822783128171,
+        "eligible": true
+      }
+    },
+    "pokec_n": {
+      "FIM": {
+        "backend": "FIM",
+        "lr": 0.001,
+        "weight": 5.0,
+        "epoch": 200,
+        "val_fairgap": 0.02715331697412715,
+        "bacc_delta": 0.003241306539918054,
+        "eligible": true
+      },
+      "GNNDelete": {
+        "backend": "GNNDelete",
+        "lr": 0.001,
+        "weight": 0.5,
+        "epoch": 200,
+        "val_fairgap": 0.027127240457997772,
+        "bacc_delta": -0.001087822783128171,
+        "eligible": true
+      }
+    },
+    "income": {
+      "FIM": {
+        "backend": "FIM",
+        "lr": 0.001,
+        "weight": 0.1,
+        "distill": 0.1,
+        "prox": 0.0001,
+        "epoch": 200,
+        "val_fairgap": 0.059045011094320546,
+        "bacc_delta": 0.00468362090367227,
+        "eligible": true
+      },
+      "GNNDelete": {
+        "backend": "GNNDelete",
+        "lr": 0.001,
+        "weight": 0.05,
+        "distill": 0.1,
+        "prox": 0.0001,
+        "epoch": 200,
+        "val_fairgap": 0.08554332116757545,
+        "bacc_delta": -0.0004370622349158859,
+        "eligible": true
+      }
+    }
+  },
+  "actions": [
+    "U",
+    "CE",
+    "StableCE",
+    "C"
+  ],
+  "clean_compensation": "Physically compact retained-node tensors; deletion masks remapped before compensation. Legacy main matrix is preserved separately.",
+  "gate": {
+    "bacc_loss_max": 0.01,
+    "require_both_gaps_nonincreasing": true,
+    "min_mean_gap_gain": 0.005,
+    "fallback": "U",
+    "selection_split": "val",
+    "apply_equally_to": [
+      "CE",
+      "StableCE",
+      "C"
+    ]
+  },
+  "primary_family": "24 one-sided exact paired sign-flip tests: 3 datasets x 2 backends x 2 fairness metrics (SP, EOpp) x 2 same-budget controls (CE, StableCE); Holm FWER .05",
+  "primary_estimand": "mean(control disparity minus C disparity), conditional on fixed data and randomization protocol",
+  "utility": "Paired C-control BAcc difference and one-sided 95% t lower bound against -0.01, descriptive safety criterion; no universal noninferiority claim",
+  "secondary": "C-U; EOdds; group rates; gated methods; retained-only retrain distances; no new hyperparameter selection on test",
+  "stopping": "Exactly 20 prelisted seeds for every dataset; retain all failures; no optional stopping or reseeding",
+  "checkpoint_policy": "Unique new output; hash config and imported code; resume completed cells only"
+}
