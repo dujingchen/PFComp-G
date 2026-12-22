@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "hypothesis_number": 2,
+  "status": "fixed_before_reading_group_threshold_stratified_development_outcomes",
+  "date": "2026-11-21",
+  "stage": "exploratory_development_only",
+  "previous_hypothesis": "The prelisted newly false-negative boundary scenario did not meet its development criteria. This is a separate hypothesis and does not revise the previous rules or null decision.",
+  "hypothesis": "An unlearned model has group prediction gaps that can be repaired by a small group-specific threshold adjustment learned on retained TRAIN and reproduced on AUDIT at low BAcc cost. Such a correctable scoring disparity may identify cases that benefit from retained-data fairness compensation.",
+  "access_contract": {
+    "required": ["U probabilities", "retained TRAIN labels and groups", "AUDIT labels and groups"],
+    "before_deletion_snapshot_required": false,
+    "threshold_selection_data": "TRAIN only",
+    "threshold_validation_data": "AUDIT only, applying the same selected pair without refitting",
+    "test_use": "Evaluate only whether already VAL-selected 200-step Full/Simple candidates jointly succeeded against U and StableCE. Never use TEST labels or probabilities to fit or select a diagnostic threshold, a feature cutoff or an alternative hypothesis.",
+    "scope_of_threshold_reference": "This is an offline diagnostic with access to group identity. It is not a change to PFComp-G and is not proposed as its deployed prediction rule. PFComp-G inference remains group-blind.",
+    "confirmation_graphs": ["Rice", "MIT"],
+    "confirmation_policy": "This script must reject confirmation-stage inputs. A new explicit freeze is required before evaluating this hypothesis on untouched Rice/MIT outcomes."
+  },
+  "threshold_grid": {
+    "base_threshold": 0.5,
+    "offsets": [-0.1, -0.075, -0.05, -0.025, 0.0, 0.025, 0.05, 0.075, 0.1],
+    "pair_count": 81,
+    "hard_prediction": "p > threshold[group], with equality assigned class zero",
+    "maximum_absolute_threshold_shift": 0.1,
+    "identity_pair_included": true
+  },
+  "joint_diagnostic_target_relative_to_U": {
+    "sp_gain": ">= 0",
+    "eopp_gain": ">= 0",
+    "mean_gap_gain": ">= 0.005",
+    "maximum_bacc_loss": 0.01,
+    "tolerance": 1e-12
+  },
+  "train_selection_order": [
+    "Enumerate all 81 threshold pairs and retain only pairs that meet every joint target on TRAIN.",
+    "If none pass, return no_train_candidate and classify the primary diagnostic as negative.",
+    "Among feasible pairs minimize the maximum absolute shift from 0.5, then the sum of absolute shifts.",
+    "Then maximize TRAIN mean SP/EOpp gain, then TRAIN BAcc, then use lexicographic threshold0/threshold1 order.",
+    "Apply this one selected pair unchanged to AUDIT. The same joint target must pass there. No second pair is tried after an AUDIT failure."
+  ],
+  "support": {
+    "minimum_each_SY_cell_in_train_and_audit": 40,
+    "missing_group_or_class": "unestimable, reported separately",
+    "train_audit_nodes_disjoint": true
+  },
+  "rules_for_descriptive_comparison": [
+    {
+      "id": "initial_gap_only",
+      "condition": "Supported setting with U AUDIT mean SP/EOpp gap >= 0.005."
+    },
+    {
+      "id": "auc_only",
+      "condition": "Supported setting with minimum group U AUC across TRAIN/AUDIT >= 0.6."
+    },
+    {
+      "id": "auc_and_gap",
+      "condition": "Both of the previous conditions."
+    },
+    {
+      "id": "local_group_threshold_diagnostic",
+      "condition": "Supported setting, at least one feasible TRAIN pair, and the same selected pair meets every target on AUDIT. This is the single primary new hypothesis."
+    }
+  ],
+  "outcome": {
+    "Full": "The full PFComp-G configuration already selected using VAL only.",
+    "Simple": "The simplified fairness tuning configuration independently selected using the same VAL-only grid and budget.",
+    "joint_success": "Compared with both U and 200-step StableCE on the existing development endpoint, neither SP nor EOpp worsens, their mean improves by at least 0.005, and BAcc decreases by at most 0.01.",
+    "separate_reports": "Also report fairness-only and utility-only success. Similar full and simplified results indicate a possible generic fairness-tuning condition, without establishing PFComp-G-specific superiority."
+  },
+  "analysis": {
+    "rule_negative_population": "Other supported settings from the same graph. Separately report the primary diagnostic contrast restricted to the auc_and_gap basic population, to test whether only baseline AUC/headroom explain enrichment.",
+    "per_graph_report": ["supported count", "TRAIN-feasible count", "AUDIT-confirmed diagnostic count", "condition-in/out successes", "Full/Simple precision and enrichment", "initial gap and AUC distributions"],
+    "informative_comparison_minimum": {"positive": 4, "negative": 4, "base_seeds_each_side": 2},
+    "bootstrap_unit": "Original-model seed within each fixed graph, keeping every request and deletion ratio in a sampled block together.",
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 202611212,
+    "graph_aggregation": "Equal weight each graph with both sides and informative comparison support. Keep every development graph in per-graph output, including zero support.",
+    "output_membership_before_endpoint_evaluation": true,
+    "selection_of_a_winning_new_rule": false,
+    "interpretation": "Report this prespecified diagnostic and its baselines regardless of outcome. No post-hoc cutoff search, subset rescue or claim of independent confirmation."
+  },
+  "negative_result_policy": "If the diagnostic has little support, fails AUDIT replication, does not enrich Full success relative to condition-outside or the AUC/headroom baseline, or lacks graph-internal overlap, report that this candidate scene was not established. Preserve the failed first hypothesis and this second exploration separately.",
+  "forbidden_changes": ["original rule selection plan", "original frozen rule", "GPU runner", "diagnostics.py", "main analyzer", "main protocol", "manuscript"]
+}

@@ -1,0 +1,21 @@
+{
+  "dataset": "pokec_n",
+  "seed": 23002,
+  "data_path": "D:\\PFComp-G\\local_archive\\research\\carfgu_compensation_20261023\\pokec_n.npz",
+  "data_sha256": "f3d2d7e4bee2cf7cdbef3bff3b3a628cbd5ab6b0e0c41a274a3b18fbb03be916",
+  "ratio": 0.01,
+  "n_nodes": 8797,
+  "n_deleted": 44,
+  "n_retained": 8753,
+  "splits_sha256": {
+    "train": "b53c0c25867e687fd4cbbdbc6e04e0c6b8ad892bcd231eaa307e6f0507361f28",
+    "val": "f7ea0e4763ac098646f9f9163974bbddd2f788542d50bad8663a4e42dee02a56",
+    "audit": "50acf334157315f4bf2d84abc29a522ffe8141b351bb7031a60814eb5ce10749",
+    "frozen_test": "b24966543e13f561c2cf58a796d0b84dddc0a4c190ca9790cf1e6d15c9003e95"
+  },
+  "deleted_sha256": "f17a6a4b553b4b930e4f2060c937020e26a763dfdfec235b94e1e7f602ef67e3",
+  "exact_historical_indices_checked": false,
+  "train_access": "Only TRAIN labels and sensitive values are available to FGU; hidden values are -1.",
+  "graph_access": "All retained node features and retained edges, transductive protocol.",
+  "preprocessing": "Same fixed FairGU known-label/sensitive profile as existing comparison; preprocessing deletion is not certified."
+}

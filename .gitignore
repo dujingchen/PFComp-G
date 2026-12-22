@@ -16,3 +16,23 @@ __pycache__/
 **/development/
 **/original_cache/
 .env*
+/论文LaTeX/
+
+# --- Manuscript, figures and working documents (excluded from the code release) ---
+*.tex
+*.bib
+*.md
+!README.md
+_bak_*
+英文版LaTeX/
+中文版LaTeX/
+论文LaTeX/
+投稿准备_*/
+参考文献PDF/
+12.10/
+figures/
+projects/
+.preview/
+gradle-home/
+*.jpg
+*.png

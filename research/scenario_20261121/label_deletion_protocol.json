@@ -1,0 +1,79 @@
+{
+  "version": "20261122-positive-deletion-development-v1",
+  "hypothesis": "Group-positive selective deletion creates differential coverage that can make post-unlearning fairness compensation more useful than after label-proportion-preserving random deletion.",
+  "development_graphs": [
+    "pokec_z",
+    "pokec_n",
+    "income",
+    "compas",
+    "twitch"
+  ],
+  "development_seeds": [
+    38501,
+    38502,
+    38503
+  ],
+  "confirmation_graphs": [
+    "pokec_n",
+    "bail",
+    "occupation",
+    "rice",
+    "mit"
+  ],
+  "confirmation_seeds": [
+    38201,
+    38202,
+    38203,
+    38204,
+    38205,
+    38206
+  ],
+  "pilot_seeds": [
+    38091
+  ],
+  "ratios": [
+    0.01,
+    0.03
+  ],
+  "requests": [
+    "random",
+    "group0_positive",
+    "group1_positive"
+  ],
+  "train_epochs": 1000,
+  "unlearn_epochs": 200,
+  "update_steps": 200,
+  "fairness_weights": [
+    0.05,
+    0.125,
+    0.5
+  ],
+  "learning_rate": 0.001,
+  "kl": 0.1,
+  "proximal": 0.0001,
+  "bands": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "minimum_fairness_gain": 0.005,
+  "maximum_bacc_loss": 0.01,
+  "graph_inputs": {
+    "pokec_z": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/pokec_z.npz",
+    "pokec_n": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/pokec_n.npz",
+    "income": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/income.npz",
+    "credit": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/credit.npz",
+    "bail": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/bail.npz",
+    "occupation": "D:/PFComp-G/local_archive/conditional_20261109/external_data/occupation.npz",
+    "rice": "D:/PFComp-G/local_archive/scenario_20261121/new_graphs/rice.npz",
+    "mit": "D:/PFComp-G/local_archive/scenario_20261121/new_graphs/mit.npz",
+    "compas": "D:/PFComp-G/local_archive/scenario_20261121/reliability_enriched_graphs/compas.npz",
+    "twitch": "D:/PFComp-G/local_archive/scenario_20261121/reliability_enriched_graphs/twitch.npz"
+  },
+  "backend_folder": "D:/newshiyan/research/carfgu_compensation_20261023",
+  "selection": "Full and Simple independently select a fairness weight on VAL only, applying the same joint fairness/utility criterion against U and StableCE, then maximize the smaller mean fairness gain. Fallback prioritizes the utility budget and then smaller mean fairness gap. No TEST-based selection.",
+  "request_matching": "Same original model, node split and deletion count at each ratio. The targeted policies deliberately change the deleted label composition. This estimates the total effect of the biased request pattern, not an isolated group effect at matched class proportions.",
+  "development_boundary": "Exploratory causal request comparison on new model seeds. Any numerical eligibility condition learned from this batch needs separate confirmation. Do not call this an independent confirmation of a selected scene.",
+  "snapshot_access": "The scenario assumes deletion-before prediction snapshots on retained nodes. Actual compensation uses only physically retained data, not deleted node records.",
+  "statistics": "Paired request contrasts within original-model seed and graph, fixed graph panel, parent seed blocks. Report infeasible requests and each retained group-positive count. No outcome-based request exclusion."
+}

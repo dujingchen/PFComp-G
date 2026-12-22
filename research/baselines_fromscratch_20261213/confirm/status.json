@@ -1,0 +1,362 @@
+[
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "GCN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "FairGNN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "FairAC",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "FairSIN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23002,
+    "method": "GCN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23002,
+    "method": "FairGNN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23002,
+    "method": "FairAC",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23002,
+    "method": "FairSIN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23003,
+    "method": "GCN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23003,
+    "method": "FairGNN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23003,
+    "method": "FairAC",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23003,
+    "method": "FairSIN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23004,
+    "method": "GCN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23004,
+    "method": "FairGNN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23004,
+    "method": "FairAC",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23004,
+    "method": "FairSIN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23005,
+    "method": "GCN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23005,
+    "method": "FairGNN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23005,
+    "method": "FairAC",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23005,
+    "method": "FairSIN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23001,
+    "method": "GCN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23001,
+    "method": "FairGNN",
+    "status": "cached"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23001,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23001,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23002,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23002,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23002,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23002,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23003,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23003,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23003,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23003,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23004,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23004,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23004,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23004,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23005,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23005,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23005,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_n",
+    "seed": 23005,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23001,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23001,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23001,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23001,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23002,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23002,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23002,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23002,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23003,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23003,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23003,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23003,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23004,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23004,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23004,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23004,
+    "method": "FairSIN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23005,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23005,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23005,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "income",
+    "seed": 23005,
+    "method": "FairSIN",
+    "status": "complete"
+  }
+]

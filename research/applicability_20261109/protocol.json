@@ -1,0 +1,29 @@
+{
+  "fresh_graphs": ["german", "bail", "credit", "nba"],
+  "archive_graphs": ["pokec_z", "pokec_n", "income"],
+  "fresh_seeds": [34001, 34002, 34003, 34004, 34005, 34006, 34007, 34008],
+  "archive_seeds": [23001, 23002, 23003, 23004, 23005, 23006, 23007, 23008],
+  "backends": {
+    "german": ["GNNDelete", "FIM"], "bail": ["GNNDelete"],
+    "credit": ["GNNDelete"], "nba": ["GNNDelete", "FIM"],
+    "pokec_z": ["GNNDelete", "FIM"], "pokec_n": ["GNNDelete", "FIM"],
+    "income": ["GNNDelete", "FIM"]
+  },
+  "ratio": 0.01,
+  "request": "random",
+  "train_epochs": 1000,
+  "unlearn_epochs": 200,
+  "steps": 200,
+  "lr": 0.001,
+  "kl": 0.1,
+  "prox": 0.0001,
+  "weights": {"C": {"FIM": 5.0, "GNNDelete": 0.5}, "Mild": {"FIM": 0.1, "GNNDelete": 0.05}},
+  "success_vs_U": {"bacc_loss_max": 0.01, "min_mean_gap_gain": 0.005, "both_gaps_nonincreasing": true},
+  "baseline_val_gap_cut": 0.04,
+  "near_threshold_band": 0.05,
+  "bail_knn": 10,
+  "credit_edges": "Symmetrize FairGU edges before applying the native GNNDelete adapter, whose deleted-edge bookkeeping assumes reciprocal arcs. Revised before observing Credit outcomes.",
+  "nifty_commit": "6c270c5ec736c5138d455609112cf6dfcc63dcca",
+  "primary": "Fresh GNNDelete graphs, fixed C recipe. Mild is sensitivity only. Archived U reused for original graphs and analyzed separately. FIM robustness on small fresh graphs; exact per-node Fisher cost precludes large fresh graphs in this run.",
+  "selection": "No recipe or feature cutoff is selected on fresh test results. Compare against U for operational success and StableCE/CE for attribution. Candidate characteristics derive from U and retained TRAIN/VAL only. Describe individual graph counts; seeds are not independent graphs."
+}

@@ -1,0 +1,21 @@
+{
+  "dataset": "income",
+  "seed": 23004,
+  "data_path": "D:\\PFComp-G\\local_archive\\research\\carfgu_compensation_20261023\\income.npz",
+  "data_sha256": "c365652a518ee71697daf3646aa048f868d062fa93641d0d26e19833d1c99394",
+  "ratio": 0.01,
+  "n_nodes": 14821,
+  "n_deleted": 74,
+  "n_retained": 14747,
+  "splits_sha256": {
+    "train": "635f0fa37cc11113b928f8c466814a571883b59e9ff9c07327e83607cb0eada5",
+    "val": "8c3262618562eb35a65c8e0334384f3fac783649fce599f6ca5d3c4ee603cc14",
+    "audit": "b14a6a932ca1f3b7e32510ae5169cc9354ddcab856f0969072cfb6e684898955",
+    "frozen_test": "ea647f8394c869e94d1d7d996ef5eb40aba3e4958b676153b5349956976454ea"
+  },
+  "deleted_sha256": "9900b6a20fd61ec8e689788ab13409ab8ce006548dc0b30deea677868373059d",
+  "exact_historical_indices_checked": false,
+  "train_access": "Only TRAIN labels and sensitive values are available to FGU; hidden values are -1.",
+  "graph_access": "All retained node features and retained edges, transductive protocol.",
+  "preprocessing": "Same fixed FairGU known-label/sensitive profile as existing comparison; preprocessing deletion is not certified."
+}

@@ -1,0 +1,251 @@
+{
+  "version": "1.0",
+  "status": "selection_plan_fixed_before_reading_development_outputs",
+  "date": "2026-11-21",
+  "semantic_revision_record": {
+    "recorded_utc": "2026-11-21T11:07:30Z",
+    "development_outputs_read_by_plan_author": false,
+    "reason": "The relatively deletion-damaged group may still have higher TPR than the other group. Restoring such an originally advantaged group is not the proposed lower-TPR error-repair scene. Require the same harmed group to have lower current TPR in retained TRAIN and AUDIT. This is an indicator-semantics correction, without adding a threshold grid or inspecting outcome subgroups."
+  },
+  "hypothesis": "Before compensation, retained TRAIN and AUDIT show an absolute FNR increase in the same group, with preserved group ranking ability; concentrating new false negatives near the decision threshold may identify cases with a more favorable fairness-utility tradeoff.",
+  "scope": {
+    "development_graphs": ["pokec_z", "income", "credit"],
+    "development_seed_count_per_graph": 3,
+    "request_count_per_seed": 4,
+    "deletion_ratios": [0.01, 0.05],
+    "development_episode_count": 72,
+    "confirmation_graphs_fixed_in_advance": ["Rice", "MIT"],
+    "graph_names_are_experimental_units_not_scenario_definitions": true,
+    "manuscript_edit_authorized_by_this_plan": false
+  },
+  "data_roles": {
+    "features": "Use only U, the retained-node before-deletion prediction snapshot, TRAIN and AUDIT labels and groups. No compensation trajectory or TEST measurement enters rule membership.",
+    "weight_selection": "Use VAL only. Full and simplified compensation each receive the same prelisted lambda grid [0.05, 0.125, 0.5] and 200-step budget. StableCE uses zero fairness weight.",
+    "development_outcome": "The 200-step held-out endpoint on the three development graphs may be used to select one of the listed rules. Once used this way it is development evidence, not a final independent test of the selected rule.",
+    "confirmation_outcome": "The selected rule, configuration-selection algorithm and full run roster must be frozen before any Rice/MIT TEST outcome is inspected. Confirmation TEST is used once to evaluate the frozen choices; failures cannot change this rule or its thresholds.",
+    "all_settings_completed": "Run all listed actions on all feasible settings, including rule-negative settings, so that false negatives and condition-outside performance remain observable."
+  },
+  "snapshot_contract": {
+    "same_retained_nodes_before_and_after": true,
+    "hard_positive_rule": "p > 0.5; ties are class zero, as in native binary argmax",
+    "new_fn_rule": "y == 1 and p_before > 0.5 and p_U <= 0.5",
+    "near_new_fn_rule": "new_fn and 0.5 - band <= p_U <= 0.5",
+    "proportions_scale": "All losses, gaps, AUC changes and ratios are in [0, 1] units, not percentage points.",
+    "zero_denominator": "None. Never replace an unestimable boundary ratio by zero or one."
+  },
+  "global_basic": {
+    "min_cell": 40,
+    "min_group_auc": 0.6,
+    "audit_headroom": 0.005,
+    "comparison_operators": {
+      "min_cell": ">=",
+      "min_group_auc": ">=",
+      "audit_headroom": ">=",
+      "max_auc_loss": "<="
+    },
+    "feature_contract": {
+      "min_cell": "Minimum (S,Y) cell count across retained TRAIN and AUDIT.",
+      "min_group_auc": "Minimum U AUC among both groups in TRAIN and AUDIT.",
+      "max_auc_loss": "Maximum before-to-U group AUC loss across TRAIN and AUDIT, clipped at zero.",
+      "audit_headroom": "Mean of absolute signed SP and EOpp gaps for U on AUDIT."
+    },
+    "missing_required_feature": "ineligible; report its count explicitly"
+  },
+  "direction_contract": {
+    "audit_harmed_group": "features.audit_harmed_group is the string '0' or '1', determined solely by the sign of audit FNR-change difference.",
+    "require_audit_absolute_increase": "features.audit_has_absolute_fnr_increase must be true.",
+    "require_train_absolute_increase": "features.group_fnr_changes['train'][features.audit_harmed_group] must be strictly positive.",
+    "require_same_direction": "features.train_audit_direction_agree must be true.",
+    "require_lower_current_tpr": "In both TRAIN and AUDIT, the selected harmed group's U TPR must be strictly lower than the other group's U TPR. Read each describe_transition summary's after.groups[group].tpr. Equivalently after.signed_eopp < 0 for harmed group '0', or > 0 for harmed group '1'. Undefined or equal TPR is rule-negative.",
+    "lower_tpr_scope": ["train", "audit"],
+    "minimum_new_fn": "features.harmed_group_new_fn_counts['train'] and ['audit'] must each be at least rule.min_new_fn_count_each_split.",
+    "reason_for_absolute_increase": "A group with a smaller improvement than the other group is not automatically a deletion-damaged group. Both splits must exhibit an absolute FNR increase in the selected group.",
+    "zero_or_missing_direction": "rule-negative; never choose the harmed group using development or confirmation TEST"
+  },
+  "boundary_contract": {
+    "feature_path": "features.harmed_group_near_new_fn['audit'][format(rule.band, '.12g')]['ratio']",
+    "operator": ">=",
+    "ratio_threshold": 0.5,
+    "interpretation": "At least half of the harmed group's newly false-negative AUDIT nodes lie in the specified U boundary band.",
+    "train_boundary_concentration": "record for diagnosis only; not an extra gate in this plan",
+    "missing_ratio": "rule-negative"
+  },
+  "rules": [
+    {
+      "id": "basic_auc02",
+      "family": "basic",
+      "max_auc_loss": 0.02,
+      "require_direction": false,
+      "min_new_fn_count_each_split": null,
+      "band": null,
+      "min_audit_boundary_ratio": null,
+      "selectable_as_scenario": false
+    },
+    {
+      "id": "basic_auc05",
+      "family": "basic",
+      "max_auc_loss": 0.05,
+      "require_direction": false,
+      "min_new_fn_count_each_split": null,
+      "band": null,
+      "min_audit_boundary_ratio": null,
+      "selectable_as_scenario": false
+    },
+    {
+      "id": "direction_auc02",
+      "family": "direction",
+      "max_auc_loss": 0.02,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": null,
+      "min_audit_boundary_ratio": null,
+      "selectable_as_scenario": true
+    },
+    {
+      "id": "direction_auc05",
+      "family": "direction",
+      "max_auc_loss": 0.05,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": null,
+      "min_audit_boundary_ratio": null,
+      "selectable_as_scenario": true
+    },
+    {
+      "id": "boundary_auc02_band025",
+      "family": "boundary",
+      "max_auc_loss": 0.02,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": 0.025,
+      "min_audit_boundary_ratio": 0.5,
+      "selectable_as_scenario": true
+    },
+    {
+      "id": "boundary_auc02_band05",
+      "family": "boundary",
+      "max_auc_loss": 0.02,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": 0.05,
+      "min_audit_boundary_ratio": 0.5,
+      "selectable_as_scenario": true
+    },
+    {
+      "id": "boundary_auc02_band10",
+      "family": "boundary",
+      "max_auc_loss": 0.02,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": 0.1,
+      "min_audit_boundary_ratio": 0.5,
+      "selectable_as_scenario": true
+    },
+    {
+      "id": "boundary_auc05_band025",
+      "family": "boundary",
+      "max_auc_loss": 0.05,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": 0.025,
+      "min_audit_boundary_ratio": 0.5,
+      "selectable_as_scenario": true
+    },
+    {
+      "id": "boundary_auc05_band05",
+      "family": "boundary",
+      "max_auc_loss": 0.05,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": 0.05,
+      "min_audit_boundary_ratio": 0.5,
+      "selectable_as_scenario": true
+    },
+    {
+      "id": "boundary_auc05_band10",
+      "family": "boundary",
+      "max_auc_loss": 0.05,
+      "require_direction": true,
+      "min_new_fn_count_each_split": 3,
+      "band": 0.1,
+      "min_audit_boundary_ratio": 0.5,
+      "selectable_as_scenario": true
+    }
+  ],
+  "membership_and_comparator": {
+    "rule_positive": "Pass global_basic, the rule's max_auc_loss, and its direction/boundary conditions.",
+    "primary_rule_negative": "Pass the same global_basic and the same max_auc_loss, but fail the selected mechanism rule. This comparator isolates the proposed condition from obvious absence of headroom or poor classification support.",
+    "basic_ineligible": "Report separately; include only in secondary all-settings operational metrics.",
+    "basic_rules": "Use the two basic rules as prespecified references. Passing basic eligibility alone does not establish the proposed deletion-error mechanism."
+  },
+  "endpoint": {
+    "candidate": "Full PFComp-G after VAL-only lambda selection.",
+    "controls": ["U", "200-step StableCE"],
+    "joint_pass": {
+      "sp_gain_each_control": ">= 0",
+      "eopp_gain_each_control": ">= 0",
+      "mean_gap_gain_each_control": ">= 0.005",
+      "bacc_loss_each_control": "<= 0.01"
+    },
+    "simplified_fairness_tuning": "Report the same endpoint for the independently VAL-tuned simplified method. It is a comparator for full-method value, not another source for choosing a favorable full-method scenario label."
+  },
+  "coverage_requirements": {
+    "per_graph_min_rule_positive": 4,
+    "per_graph_min_primary_rule_negative": 4,
+    "per_graph_min_distinct_base_seeds_positive": 2,
+    "per_graph_min_distinct_base_seeds_negative": 2,
+    "development_min_evaluable_graphs": 2,
+    "uncovered_graphs": "List all three development graphs including zero-coverage graphs. Missing condition-outside support is unestimable, not a zero success rate.",
+    "confirmation": "Report Rice and MIT separately under the same within-graph coverage requirements. Both graphs must be evaluable before stating that the condition was independently replicated on both graphs. Do not replace an uncovered confirmation graph with a graph chosen after TEST inspection."
+  },
+  "selection_metrics": {
+    "per_graph_precision_in": "Jointly passing full candidates / rule-positive settings.",
+    "per_graph_precision_out": "Jointly passing full candidates / primary rule-negative settings.",
+    "per_graph_enrichment": "precision_in - precision_out.",
+    "graph_equal_precision": "Arithmetic mean of per-graph precision_in over graphs meeting the fixed coverage requirements.",
+    "graph_equal_enrichment": "Arithmetic mean of per-graph enrichment over the same evaluable graphs.",
+    "graph_equal_coverage": "Arithmetic mean of rule-positive count / all feasible count over all three development graphs, retaining zeros.",
+    "uncertainty": "Resample or compare by original-model seed blocks within each graph. Requests and deletion strengths from a shared model are correlated. Do not treat 72 requests as 72 independent models or graphs.",
+    "continuous_outcomes": "Also report mean SP/EOpp gains, BAcc changes, group TPR/FPR and initial AUDIT gaps. These diagnose failure but do not override the primary rule-selection criteria."
+  },
+  "selection_gates": {
+    "minimum_graph_equal_precision": 0.5,
+    "minimum_graph_equal_enrichment": 0.15,
+    "minimum_evaluable_graphs_with_positive_enrichment": 2,
+    "minimum_enrichment_on_each_evaluable_graph": 0.0,
+    "purpose": "These are prespecified development usefulness targets, not a statistical proof or guaranteed deployment success rate. All gates and coverage requirements must pass; no threshold is relaxed to obtain a selected rule."
+  },
+  "selection_order": [
+    "Exclude basic references and candidates failing any fixed coverage requirement or selection gate.",
+    "Among remaining candidates, find the highest graph_equal_enrichment.",
+    "Retain candidates within 0.02 absolute enrichment of that maximum.",
+    "Within this prespecified tie set prefer the simpler direction family over boundary rules, then higher graph_equal_coverage, then max_auc_loss 0.02 over 0.05.",
+    "Resolve a remaining boundary tie with fixed band order [0.05, 0.025, 0.1], then lexicographic rule id.",
+    "Write the selected id, full plan hash, development run manifest hash and selection table to a separate freeze artifact before inspecting any confirmation TEST result."
+  ],
+  "diagnostic_checks_not_used_to_expand_grid": {
+    "new_fn_count_sensitivity": {
+      "alternative_counts": [1, 5],
+      "policy": "Report only for the development-selected rule with all its other thresholds unchanged. Do not use these alternatives to select a winner or redefine the confirmation population."
+    },
+    "absolute_eopp_gap_change": "For TRAIN and AUDIT record abs(after.signed_eopp) - abs(before.signed_eopp), and whether it is positive. Do not add another gate after observing outcomes.",
+    "boundary_negative_count": "Report near_negative counts in the same group and band to assess possible false-positive costs.",
+    "initial_condition_overlap": "Report rule-positive and primary-negative initial AUDIT gap, U BAcc, label-rate gap and deletion-strength distributions. If overlap is poor, state that mechanism discrimination remains confounded.",
+    "increment_beyond_direction": "For each boundary rule, also describe performance against direction-positive settings outside that band rule. Without support or improvement in this comparison, do not claim that boundary concentration itself added predictive value.",
+    "method_specificity": "If full and simplified tuning perform similarly, describe an empirically favorable setting for retained-data fairness tuning and qualify the incremental evidence for PFComp-G's stability terms."
+  },
+  "no_candidate_path": {
+    "selected_rule_id": null,
+    "decision": "The current candidate scenario was not supported sufficiently in development to justify selecting a predictive use condition.",
+    "required_report": "Report all ten prespecified rows, their support, condition-in/out success and failed gates. Distinguish no coverage from observed failure.",
+    "forbidden_rescue": "Do not lower min_cell, remove one comparator, widen the AUC limit, select different bands/counts, drop an unfavorable graph, change utility budgets or use confirmation TEST to obtain a passing rule.",
+    "allowed_next_step": "Revise the mechanism hypothesis openly in a new development protocol. Preserve this batch as unsuccessful evidence, and protect an untouched confirmation batch for any newly selected rule. A prespecified null-result report may still be completed without asserting an effective scene."
+  },
+  "confirmation_interpretation": {
+    "development_selection_is_not_confirmation": true,
+    "requires_rule_positive_benefit_and_condition_in_out_difference": true,
+    "requires_report_of_full_vs_simplified": true,
+    "small_graph_panel_scope": "A positive Rice/MIT result supports the tested graph panel and deletion-request protocol. Two confirmation graphs do not establish universal new-graph applicability.",
+    "failure": "Keep the frozen rule and report failed prediction, insufficient coverage or absent incremental value. Do not rewrite membership using confirmation TEST."
+  }
+}

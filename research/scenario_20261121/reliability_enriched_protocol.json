@@ -1,0 +1,77 @@
+{
+  "version": "20261122-reliability-enriched-v1",
+  "hypothesis": "Consistent group gaps larger than a fixed sampling-noise heuristic predict joint fairness and utility benefit",
+  "development_graphs": [
+    "pokec_z",
+    "income",
+    "credit"
+  ],
+  "development_seeds": [
+    38101,
+    38102,
+    38103
+  ],
+  "confirmation_graphs": [
+    "compas",
+    "twitch"
+  ],
+  "confirmation_seeds": [
+    38401,
+    38402,
+    38403,
+    38404,
+    38405,
+    38406
+  ],
+  "pilot_seeds": [
+    38091
+  ],
+  "ratios": [
+    0.01,
+    0.05
+  ],
+  "requests": [
+    "random",
+    "group0",
+    "group1",
+    "neighborhood"
+  ],
+  "train_epochs": 1000,
+  "unlearn_epochs": 200,
+  "update_steps": 200,
+  "fairness_weights": [
+    0.05,
+    0.125,
+    0.5
+  ],
+  "learning_rate": 0.001,
+  "kl": 0.1,
+  "proximal": 0.0001,
+  "bands": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "minimum_fairness_gain": 0.005,
+  "maximum_bacc_loss": 0.01,
+  "graph_inputs": {
+    "pokec_z": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/pokec_z.npz",
+    "pokec_n": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/pokec_n.npz",
+    "income": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/income.npz",
+    "credit": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/credit.npz",
+    "bail": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/bail.npz",
+    "occupation": "D:/PFComp-G/local_archive/conditional_20261109/external_data/occupation.npz",
+    "rice": "D:/PFComp-G/local_archive/scenario_20261121/new_graphs/rice.npz",
+    "mit": "D:/PFComp-G/local_archive/scenario_20261121/new_graphs/mit.npz",
+    "princeton": "D:/PFComp-G/local_archive/scenario_20261121/reliability_new_graphs/princeton.npz",
+    "yale": "D:/PFComp-G/local_archive/scenario_20261121/reliability_new_graphs/yale.npz",
+    "compas": "D:/PFComp-G/local_archive/scenario_20261121/reliability_enriched_graphs/compas.npz",
+    "twitch": "D:/PFComp-G/local_archive/scenario_20261121/reliability_enriched_graphs/twitch.npz"
+  },
+  "backend_folder": "D:/newshiyan/research/carfgu_compensation_20261023",
+  "selection": "Full and Simple independently select a fairness weight on VAL only, applying the same joint fairness/utility criterion against U and StableCE, then maximize the smaller mean fairness gain. Fallback prioritizes the utility budget and then smaller mean fairness gap. No TEST-based selection.",
+  "request_matching": "Equal deletion count and label quota at each ratio. Group requests are sampled without replacement within the chosen group. Neighborhood requests are ordered by shortest-path distance from one training-node anchor. Degree distributions are recorded and are not assumed matched.",
+  "development_boundary": "Development TEST endpoints may be used to develop the scenario rule. The rule must be written and hashed before confirmation outputs are read. Confirmation inputs use original snapshots and U on TRAIN/AUDIT only. Confirmation TEST is an endpoint, never a selection input.",
+  "snapshot_access": "R4 uses only current U predictions, retained TRAIN/AUDIT task labels and group attributes; no deletion-before snapshot is needed. Archived before snapshots serve independent descriptive analyses only.",
+  "statistics": "Supplementary prospective request/seed confirmation on two previously studied graphs with larger historical U group gaps. Graphs selected for initial U gaps, not new compensation outcomes. Keep reliable_164 unchanged and report within-graph overlap, not merely graph identity. Bootstrap parent-model seed blocks."
+}

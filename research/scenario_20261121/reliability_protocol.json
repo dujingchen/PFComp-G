@@ -1,0 +1,75 @@
+{
+  "version": "20261122-reliability-v1",
+  "hypothesis": "Consistent group gaps larger than a fixed sampling-noise heuristic predict joint fairness and utility benefit",
+  "development_graphs": [
+    "pokec_z",
+    "income",
+    "credit"
+  ],
+  "development_seeds": [
+    38101,
+    38102,
+    38103
+  ],
+  "confirmation_graphs": [
+    "princeton",
+    "yale"
+  ],
+  "confirmation_seeds": [
+    38301,
+    38302,
+    38303,
+    38304,
+    38305,
+    38306
+  ],
+  "pilot_seeds": [
+    38091
+  ],
+  "ratios": [
+    0.01,
+    0.05
+  ],
+  "requests": [
+    "random",
+    "group0",
+    "group1",
+    "neighborhood"
+  ],
+  "train_epochs": 1000,
+  "unlearn_epochs": 200,
+  "update_steps": 200,
+  "fairness_weights": [
+    0.05,
+    0.125,
+    0.5
+  ],
+  "learning_rate": 0.001,
+  "kl": 0.1,
+  "proximal": 0.0001,
+  "bands": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "minimum_fairness_gain": 0.005,
+  "maximum_bacc_loss": 0.01,
+  "graph_inputs": {
+    "pokec_z": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/pokec_z.npz",
+    "pokec_n": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/pokec_n.npz",
+    "income": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/income.npz",
+    "credit": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/credit.npz",
+    "bail": "D:/PFComp-G/local_archive/applicability_20261109/gpu_credit/staged_data/bail.npz",
+    "occupation": "D:/PFComp-G/local_archive/conditional_20261109/external_data/occupation.npz",
+    "rice": "D:/PFComp-G/local_archive/scenario_20261121/new_graphs/rice.npz",
+    "mit": "D:/PFComp-G/local_archive/scenario_20261121/new_graphs/mit.npz",
+    "princeton": "D:/PFComp-G/local_archive/scenario_20261121/reliability_new_graphs/princeton.npz",
+    "yale": "D:/PFComp-G/local_archive/scenario_20261121/reliability_new_graphs/yale.npz"
+  },
+  "backend_folder": "D:/newshiyan/research/carfgu_compensation_20261023",
+  "selection": "Full and Simple independently select a fairness weight on VAL only, applying the same joint fairness/utility criterion against U and StableCE, then maximize the smaller mean fairness gain. Fallback prioritizes the utility budget and then smaller mean fairness gap. No TEST-based selection.",
+  "request_matching": "Equal deletion count and label quota at each ratio. Group requests are sampled without replacement within the chosen group. Neighborhood requests are ordered by shortest-path distance from one training-node anchor. Degree distributions are recorded and are not assumed matched.",
+  "development_boundary": "Development TEST endpoints may be used to develop the scenario rule. The rule must be written and hashed before confirmation outputs are read. Confirmation inputs use original snapshots and U on TRAIN/AUDIT only. Confirmation TEST is an endpoint, never a selection input.",
+  "snapshot_access": "R4 uses only current U predictions, retained TRAIN/AUDIT task labels and group attributes; no deletion-before snapshot is needed. Archived before snapshots serve independent descriptive analyses only.",
+  "statistics": "Report Princeton and Yale separately, bootstrap original-model seed blocks, retain every dependent request in a block, and give equal weight only graphs with both membership sides supported. These two new campus graphs share one Facebook100 benchmark family."
+}

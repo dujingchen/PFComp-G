@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "GCN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "FairGNN",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "FairAC",
+    "status": "complete"
+  },
+  {
+    "dataset": "pokec_z",
+    "seed": 23001,
+    "method": "FairSIN",
+    "status": "complete"
+  }
+]
