@@ -36,3 +36,14 @@ projects/
 gradle-home/
 *.jpg
 *.png
+
+# --- Private working material (submission package, backups, scratch builds) ---
+投稿包_*/
+_backup_*/
+_tmp_*/
+tmp/
+chk/
+*.xlsx
+*.bbl
+*.aux
+*.out
