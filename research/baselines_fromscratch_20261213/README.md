@@ -1,7 +1,9 @@
 # From-scratch fair-training baselines on the retained graph G_R
 
-Responds to reviewer objection M2: the comparison set contained only FairGU and
-our own FGU-R, while FairGNN / FairAC / FairSIN were excluded by prose alone.
+Motivation: the main comparison set covers FairGU and our own FGU-R, while the
+full-graph fair-training baselines are argued about in prose and never given
+numbers. This directory supplies those numbers on the same retained graph and
+the same protocol.
 
 ## What this directory does
 

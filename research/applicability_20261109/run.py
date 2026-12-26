@@ -231,7 +231,7 @@ def main():
     datasets = args.datasets or P['fresh_graphs'] + P['archive_graphs']
     structures = {name: describe(load_npz(stage / f'{name}.npz')) for name in datasets}
     print(f'GPU: {torch.cuda.get_device_name(0)}. Data: {structures}', flush=True)
-    archived_models = archive / 'research/kais_submission_20261024/experiments/replication/models'
+    archived_models = archive / 'research/replication_20261024/experiments/replication/models'
     for name in datasets:
         fresh = name in P['fresh_graphs']
         for seed in P['fresh_seeds' if fresh else 'archive_seeds']:

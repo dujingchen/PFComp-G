@@ -6,7 +6,7 @@ from scipy.special import softmax
 from benchmark_common import ROOT,OLD,DATASETS,dump,sha,score
 
 def main():
-    rep=ROOT.parent/'kais_submission_20261024'/'experiments'/'replication'
+    rep=ROOT.parent/'replication_20261024'/'experiments'/'replication'
     with open(rep/'results.csv',encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
     checked=[]
     for ds in DATASETS:

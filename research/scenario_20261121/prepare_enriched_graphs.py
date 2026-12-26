@@ -18,8 +18,8 @@ from sklearn.preprocessing import StandardScaler
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SOURCE = HERE.parent / "kais_decision_20261116/run.py"
-RAW_ROOT = ROOT / "local_archive/kais_decision_20261116/raw"
+SOURCE = HERE.parent / "independent_graph_20261116/run.py"
+RAW_ROOT = ROOT / "local_archive/independent_graph_20261116/raw"
 DEFAULT_OUTPUT = ROOT / "local_archive/scenario_20261121/reliability_enriched_graphs"
 SEEDS = tuple(range(38401, 38407))
 FILES = {"compas": ("compas.csv",),

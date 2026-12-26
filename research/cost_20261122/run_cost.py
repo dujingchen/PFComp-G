@@ -7,10 +7,10 @@ import torch
 import torch.nn.functional as F
 
 HERE=Path(__file__).resolve().parent
-BASE=Path('D:/newshiyan/research/carfgu_compensation_20261023')
-REP=BASE.parent/'kais_submission_20261024/experiments/replication'
-PROTOCOL=BASE.parent/'kais_submission_20261024/experiments/preregistered_protocol.json'
-OUT=Path('D:/PFComp-G/local_archive/cost_20261122_full')
+BASE=Path(os.environ.get('PFCOMP_BACKEND_DIR', HERE.parent/'carfgu_compensation_20261023'))
+REP=BASE.parent/'replication_20261024/experiments/replication'
+PROTOCOL=BASE.parent/'replication_20261024/experiments/preregistered_protocol.json'
+OUT=Path(os.environ.get('PFCOMP_LOCAL_ARCHIVE', HERE.parents[1]/'local_archive'))/'cost_20261122_full'
 sys.path.insert(0,str(BASE))
 import native_backend as n
 import compensation_core as core

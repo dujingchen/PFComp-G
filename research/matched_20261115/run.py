@@ -2,6 +2,7 @@
 import argparse
 import copy
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -9,7 +10,8 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).resolve().parent
-ARCHIVE_HELPERS = Path('D:/newshiyan/research/kais_submission_20261024/revision_20261025_analysis/gradient_probe')
+ARCHIVE = Path(os.environ.get('PFCOMP_ARCHIVE', HERE.parents[1]))
+ARCHIVE_HELPERS = ARCHIVE/'research'/'replication_20261024'/'revision_20261025_analysis'/'gradient_probe'
 BACKENDS = ('FIM', 'GNNDelete')
 DATASETS = ('pokec_z', 'pokec_n', 'income')
 

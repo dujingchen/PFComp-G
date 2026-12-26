@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,8 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 from threadpoolctl import threadpool_limits
 
+HERE = Path(__file__).resolve().parent
+ARCHIVE = Path(os.environ.get('PFCOMP_ARCHIVE', HERE.parents[1]))
 DATASETS = ('pokec_z', 'pokec_n', 'income')
 BACKENDS = ('FIM', 'GNNDelete')
 SEEDS = range(23001, 23021)
@@ -88,7 +91,7 @@ def mia(root, dataset):
             # The inherited extractor excludes this seed's test nodes. Also exclude
             # those IDs from other seeds' fitted shadow pairs, alongside target IDs.
             blocked = np.unique(np.concatenate([cell['deleted'].ravel(), cell['retained'].ravel()]))
-            model_dir = Path('D:/newshiyan/research/kais_submission_20261024/experiments/replication/models')
+            model_dir = ARCHIVE/'research'/'replication_20261024'/'experiments'/'replication'/'models'
             with np.load(model_dir/dataset/f'seed_{seed}'/'random_0.01'/'splits.npz') as split:
                 blocked = np.union1d(blocked, split['frozen_test'])
             for name in ('U', 'Full', 'Simple'):

@@ -2,9 +2,9 @@
 
 Purpose
 -------
-Reviewer objection (M2): the comparison set contains only FairGU and our own
-FGU-R, while full-graph fair-training methods (FairGNN / FairAC / FairSIN) are
-excluded by a prose argument and never given numbers.  This module trains those
+Motivation: the main comparison set contains only FairGU and our own FGU-R,
+while full-graph fair-training methods (FairGNN / FairAC / FairSIN) are argued
+about in prose and never given numbers.  This module trains those
 methods *from scratch on G_R* (the post-deletion retained graph), which is the
 "retrain from scratch" route our paper already names in Sect. 3.1.3, and so
 supplies the missing rows without changing the task setting.

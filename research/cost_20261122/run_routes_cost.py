@@ -6,9 +6,9 @@ import torch,numpy as np
 from types import SimpleNamespace
 
 HERE=Path(__file__).resolve().parent
-BASE=Path('D:/newshiyan/research/carfgu_compensation_20261023')
+BASE=Path(os.environ.get('PFCOMP_BACKEND_DIR', HERE.parent/'carfgu_compensation_20261023'))
 FGU=BASE.parent/'fair_graph_baselines_20261027'
-OUT=Path('D:/PFComp-G/local_archive/routes_cost_20261123')
+OUT=Path(os.environ.get('PFCOMP_LOCAL_ARCHIVE', HERE.parents[1]/'local_archive'))/'routes_cost_20261123'
 spec=importlib.util.spec_from_file_location('post_cost',HERE/'run_cost.py')
 post=importlib.util.module_from_spec(spec);spec.loader.exec_module(post)
 n=post.n;core=post.core
